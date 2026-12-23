@@ -1,5 +1,4 @@
 import ImageableSingleton from './imageable';
-import {pause} from './game';
 
 class Explosion {
   constructor() {

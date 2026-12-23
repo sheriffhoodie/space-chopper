@@ -19,9 +19,9 @@ class Chopper {
     this.crash = false;
     this.flying = false;
     this.startFlyRate = 4;
-    this.startDescRate = 5;
+    this.startDescRate = 3;
     this.lift = 0.8;
-    this.gravity = 1.2;
+    this.gravity = 0.8;
     this.termVel = 10;
     this.chopperFlight();
   }

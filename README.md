@@ -1,5 +1,12 @@
 # Space Chopper
 
+### Development
+
+Use Node.js 24.19.0. Install the dependencies with `npm install`, then run
+`npm run build` to generate the site in the ignored `dist/` directory. Run
+`npm run watch` to rebuild when files under `src/` change. GitHub Pages is
+published from the `dist/` build through GitHub Actions.
+
 
 [Play it here!](https://sheriffhoodie.github.io/space-chopper/)
 

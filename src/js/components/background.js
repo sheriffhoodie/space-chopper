@@ -1,5 +1,4 @@
 import ImageableSingleton from './imageable';
-import {canvasHeight, canvasWidth} from './game';
 
 class spaceBackground {
   constructor() {
@@ -7,7 +6,7 @@ class spaceBackground {
     this.spaceBkgd = images.spaceBackground;
     this.height = 500;
     this.width = 2000;
-    this.velocity = 10;
+    this.velocity = 7;
     this.XPos = 0;
     this.counter = 0;
   }

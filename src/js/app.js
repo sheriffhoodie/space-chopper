@@ -1,5 +1,5 @@
 import Game from './game.js';
-import soundFX from './sounds';
+import soundFX from './components/sounds';
 
 const settings = {
   muted: true,
@@ -15,7 +15,7 @@ soundFX.gameMusic.loop = true;
 soundFX.gameMusic.volume = 0.9;
 soundFX.menuMusic.play();
 
-settings.muteButton.addEventListener('click', () => {
+settings.muteButton.addEventListener('click', (event) => {
   settings.muted = !settings.muted;
   if (event.clientX !== 0) {
     soundFX.gameMusic.muted = !soundFX.gameMusic.muted;

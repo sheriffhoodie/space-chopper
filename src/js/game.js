@@ -1,9 +1,9 @@
-import soundFX from './sounds.js';
-import * as Util from './util';
-import Chopper from './chopper';
-import Explosion from './explosion';
-import Rock from './rock';
-import spaceBackground from './background';
+import soundFX from './components/sounds.js';
+import * as Util from './components/util';
+import Chopper from './components/chopper';
+import Explosion from './components/explosion';
+import Rock from './components/rock';
+import spaceBackground from './components/background';
 
 class Game {
   constructor() {
@@ -133,6 +133,10 @@ class Game {
     this.chopper.render(this.ctx);
     this.drawRocks();
     this.update();
+    if (this.gameOver) {
+      this.explosion.render(this.ctx, this.chopper);
+      this.renderGameOver();
+    }
   }
 
   addRock() {
@@ -175,19 +179,12 @@ class Game {
       }
     }
 
-  borderCrashCheck(chopper) {
-    if (this.chopper.flying) {
-      if (this.chopper.YPos <= 0) {
-        this.chopper.crash = true;
-        this.gameOver = true;
-        this.endGame();
-      }
-    } else {
-      if (this.chopper.YPos + this.chopper.height > this.canvas.height) {
-        this.chopper.crash = true;
-        this.gameOver = true;
-        this.endGame();
-      }
+  borderCrashCheck() {
+    if (this.chopper.YPos <= 0 ||
+      this.chopper.YPos + this.chopper.height > this.canvas.height) {
+      this.chopper.crash = true;
+      this.gameOver = true;
+      this.endGame();
     }
   }
 
@@ -219,7 +216,7 @@ class Game {
     if ((this.score > 410) && (this.score < 550)) {
       this.rock.rockVelocity = 12;
       this.rock.rockInterval = 50;
-      this.rock.rock.src = './assets/images/spaceship.png';
+      this.rock.rock.src = './assets/images/spaceship2.png';
     } //Level 8
     if ((this.score > 550) && (this.score < 800)) {
       this.rock.rockVelocity = 14;
@@ -237,20 +234,19 @@ class Game {
   }
 
   endGame() {
-    if (this.gameOver === true) {
-      soundFX.explosion.play();
-      this.explosion.render(this.ctx, this.chopper);
-      this.chopper.chopper.src = "";
-      this.showGameEnd = true;
-      this.renderGameOver();
-      if (this.score > this.highScore) {
-        localStorage.setItem("highScore", this.score);
-      }
-      let that = this;
-      setTimeout(function () {
-       that.pause();
-      }, 150);
+    if (this.gameOver !== true || this.showGameEnd) {
+      return;
     }
+
+    this.showGameEnd = true;
+    soundFX.explosion.play();
+    if (this.score > this.highScore) {
+      localStorage.setItem("highScore", this.score);
+    }
+    let that = this;
+    setTimeout(function () {
+      that.pause();
+    }, 150);
   }
 
   renderGameOver () {

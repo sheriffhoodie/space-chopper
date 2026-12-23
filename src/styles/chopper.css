@@ -1,53 +1,6 @@
-header {
-  display: flex;
-  justify-content: space-between;
-  color: white;
-  font-family: inherit;
-  border-bottom: 2px solid blue;
-}
-
-h2 {
-  margin: 0;
-}
-
 @font-face {
   font-family: 'Orbitron';
   src: url('../assets/fonts/Orbitron/Orbitron-Regular.ttf') format("truetype");
-}
-
-.game-title {
-  margin-top: 0;
-  margin-bottom: 10px;
-  font-size: 44px;
-}
-
-.header-left {
-  display: flex;
-  margin-left: 75px;
-  margin-top: 15px;
-  margin-bottom: 15px;
-  font-weight: 700;
-  font-size: 30px;
-}
-
-.header-right {
-  display: flex;
-  margin-right: 75px;
-}
-
-a {
-  text-decoration: none;
-  color: white;
-  padding: 20px;
-  font-size: 22px;
-}
-
-canvas {
-  border-right: 5px solid blue;
-  border-left: 5px solid blue;
-  border-top: 5px ridge orange;
-  border-bottom: 5px ridge orange;
-  background-color: transparent;
 }
 
 body {
@@ -56,12 +9,22 @@ body {
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
+  padding: 2rem;
 }
 
-.body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.game-title {
+  margin-top: 0;
+  margin-bottom: 40px;
+  font-size: 44px;
+}
+
+canvas {
+  border-right: 3px solid blue;
+  border-left: 3px solid blue;
+  border-top: 3px ridge orange;
+  border-bottom: 3px ridge orange;
+  background-color: transparent;
+  margin-top: 50px;
 }
 
 .main {
@@ -70,26 +33,22 @@ body {
   margin-bottom: 200px;
   background-color: inherit;
   color: white;
-}
-
-.main-body {
-  margin-top: 50px;
-  text-align: center;
   font-family: 'Orbitron', sans-serif;
-  color: white;
   font-size: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.instructions {
-  line-height: 1.5;
+.sounds-text {
+  font-size: 19px;
+  color: orange;
+  text-decoration: underline;
+  margin-bottom: 5px;
 }
 
-#mute-button:hover {
-  color: aqua;
-  border: 1px solid aqua;
-}
-
-button {
+#mute-button {
   padding: 6px;
   background: transparent;
   font-family: 'Orbitron', sans-serif;
@@ -104,8 +63,7 @@ button {
   outline: none;
 }
 
-label {
-  font-size: 19px;
-  color: orange;
-  text-decoration: underline;
+#mute-button:hover {
+  color: aqua;
+  border: 1px solid aqua;
 }

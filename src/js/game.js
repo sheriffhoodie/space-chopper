@@ -19,6 +19,9 @@ class Game {
     this.showTitles = true;
     this.showGameEnd = false;
     this.gameOver = false;
+    this.crashStartTime = undefined;
+    this.crashFadeDuration = 200;
+    this.crashPauseDelay = 400;
     this.rocks = [];
     this.highScore = 0;
     this.gameState = "pause";
@@ -105,6 +108,9 @@ class Game {
   }
 
   update () {
+    if (this.gameOver) {
+      return;
+    }
     this.increaseScore();
     this.borderCrashCheck();
     this.collisionCheck();
@@ -130,7 +136,12 @@ class Game {
 
   renderGame() {
     this.spacebg.render(this.ctx);
-    this.chopper.render(this.ctx);
+    let chopperOpacity = 1;
+    if (this.gameOver && this.crashStartTime !== undefined) {
+      const crashElapsed = Date.now() - this.crashStartTime;
+      chopperOpacity = Math.max(0, 1 - crashElapsed / this.crashFadeDuration);
+    }
+    this.chopper.render(this.ctx, chopperOpacity);
     this.drawRocks();
     this.update();
     if (this.gameOver) {
@@ -197,17 +208,17 @@ class Game {
     if ((this.score > 50) && (this.score < 100)) {
       this.rock.rockVelocity = 5;
       this.rock.rockInterval = 110;
-      this.rock.rock.src = './assets/images/spaceship2.png';
+      this.rock.setImage('spaceship2');
     } //Level 4
     if ((this.score > 100) && (this.score < 200)) {
       this.rock.rockVelocity = 6;
       this.rock.rockInterval = 90;
-      this.rock.rock.src = './assets/images/asteroid3.png';
+      this.rock.setImage('asteroid3');
     } //Level 5
     if ((this.score > 200) && (this.score < 320)) {
       this.rock.rockVelocity = 8;
       this.rock.rockInterval = 70;
-      this.rock.rock.src = './assets/images/asteroid2.png';
+      this.rock.setImage('asteroid2');
     } //Level 6
     if ((this.score > 320) && (this.score < 410)) {
       this.rock.rockVelocity = 10;
@@ -216,12 +227,12 @@ class Game {
     if ((this.score > 410) && (this.score < 550)) {
       this.rock.rockVelocity = 12;
       this.rock.rockInterval = 50;
-      this.rock.rock.src = './assets/images/spaceship2.png';
+      this.rock.setImage('spaceship2');
     } //Level 8
     if ((this.score > 550) && (this.score < 800)) {
       this.rock.rockVelocity = 14;
       this.rock.rockInterval = 40;
-      this.rock.rock.src = './assets/images/asteroid3.png';
+      this.rock.setImage('asteroid3');
     } //Level 9
     if ((this.score > 800) && (this.score < 1000)) {
       this.rock.rockVelocity = 16;
@@ -239,6 +250,7 @@ class Game {
     }
 
     this.showGameEnd = true;
+    this.crashStartTime = Date.now();
     soundFX.explosion.play();
     if (this.score > this.highScore) {
       localStorage.setItem("highScore", this.score);
@@ -246,19 +258,23 @@ class Game {
     let that = this;
     setTimeout(function () {
       that.pause();
-    }, 150);
+    }, this.crashPauseDelay);
   }
 
   renderGameOver () {
+    this.ctx.save();
+    this.ctx.textAlign = 'center';
+    const centerX = this.canvas.width / 2;
     this.ctx.font = '48px Orbitron';
     this.ctx.fillStyle = 'white';
-    this.ctx.fillText('GAME OVER', 439, 230);
+    this.ctx.fillText('GAME OVER', centerX, 230);
     this.ctx.font = "30px Orbitron";
     this.ctx.fillStyle = "orange";
-    this.ctx.fillText('Your Score: '+ this.score, 482, 290);
+    this.ctx.fillText('Your Score: '+ this.score, centerX, 290);
     this.ctx.fillStyle = "white";
     this.ctx.font = '30px Orbitron';
-    this.ctx.fillText('press Enter to restart', 423, 350);
+    this.ctx.fillText('press Enter to restart', centerX, 350);
+    this.ctx.restore();
   }
 }
 

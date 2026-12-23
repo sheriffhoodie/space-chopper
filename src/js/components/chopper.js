@@ -30,18 +30,21 @@ class Chopper {
     this.currentFrame = (this.currentFrame + 1) % this.chopEndFrame;
     }
 
-  render(ctx) {
+  render(ctx, opacity = 1) {
     if (this.spriteIndex > 3) {
       this.spriteIndex = 0;
     }
     this.update();
     let row = Math.floor(this.currentFrame / this.chopFramesPerRow);
     let col = Math.floor(this.currentFrame % this.chopFramesPerRow);
+    ctx.save();
+    ctx.globalAlpha *= opacity;
     ctx.drawImage(
       this.chopper,
       col * this.chopFrameWidth, row * this.chopFrameHeight,
       this.chopFrameWidth, this.chopFrameHeight, this.XPos, this.YPos,
       this.width, this.height);
+    ctx.restore();
     this.spriteIndex++;
     this.fly();
   }

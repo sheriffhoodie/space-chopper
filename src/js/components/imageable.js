@@ -21,6 +21,12 @@ class ImageableSingleton {
       this.rockImg = new Image ();
       this.rockImg.src = './assets/images/asteroid2.png';
 
+      this.spaceshipImg = new Image ();
+      this.spaceshipImg.src = './assets/images/spaceship2.png';
+
+      this.asteroid3Img = new Image ();
+      this.asteroid3Img.src = './assets/images/asteroid3.png';
+
       // explosion
       this.explosionImg = new Image ();
       this.explosionImg.src = './assets/images/explosion-sprite2.png';

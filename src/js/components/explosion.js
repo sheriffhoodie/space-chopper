@@ -13,14 +13,15 @@ class Explosion {
   }
 
   render(ctx, chopper) {
-    if (this.spriteIndex > 15) {
-     return;
-    }
-    var x = this.spriteIndex % (this.cols - 1) * this.frameWidth;
-    var y = parseInt(this.spriteIndex / (this.rows - 1)) * this.frameHeight;
+    const lastFrame = this.rows * this.cols - 1;
+    const frame = Math.min(this.spriteIndex, lastFrame);
+    const x = frame % this.cols * this.frameWidth;
+    const y = Math.floor(frame / this.cols) * this.frameHeight;
     ctx.drawImage(this.explosion, x, y, this.frameWidth, this.frameHeight,
       chopper.XPos, chopper.YPos - chopper.height, 300, 300);
-    this.spriteIndex++;
+    if (this.spriteIndex < lastFrame) {
+      this.spriteIndex++;
+    }
   }
 }
 
